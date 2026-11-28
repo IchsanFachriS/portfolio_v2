@@ -72,8 +72,27 @@ export default async function Home() {
   const initials = profile.name.split(" ").slice(0, 2).map((w) => w[0]).join("");
   const allSkills = skills.flatMap((s) => split(s.items, ","));
 
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://ichsanfachri.my.id";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: profile.name,
+    url: site,
+    jobTitle: profile.headline,
+    description: profile.summary,
+    ...(profile.avatarUrl ? { image: profile.avatarUrl } : {}),
+    sameAs: [profile.linkedin, profile.github].filter(Boolean),
+    knowsAbout: allSkills.slice(0, 20),
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Institut Teknologi Bandung" },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Escape "<" so profile text can never close the script tag.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <header className="sticky top-0 z-40 border-b-2 border-fg bg-bg/90 backdrop-blur dark:border-border">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
           <a href="#" className="rounded-xl border-2 border-fg bg-pop-yellow px-3 py-1 font-mono text-sm font-bold text-[#16122b] shadow-[3px_3px_0_0_var(--shadow)] dark:border-border">
