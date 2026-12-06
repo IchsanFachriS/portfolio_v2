@@ -93,7 +93,7 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
-        <div className="glass mx-auto max-w-5xl rounded-[28px]">
+        <div className="glass-blur mx-auto max-w-5xl rounded-[28px]">
           <div className="flex h-14 items-center gap-2 px-3 sm:px-4">
             <nav className="no-scrollbar flex min-w-0 flex-1 gap-1 overflow-x-auto text-sm font-semibold md:justify-center md:pl-10">
               {nav.map(([href, label]) => (
