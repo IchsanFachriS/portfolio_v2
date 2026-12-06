@@ -15,7 +15,7 @@ export async function ResourcePage({ resource }: { resource: ResourceKey }) {
     <div className="space-y-8">
       <h1 className="text-3xl font-extrabold tracking-tight">{cfg.title}</h1>
 
-      <details className="rounded-2xl border-2 border-dashed border-accent bg-accent-soft/50 p-4 sm:p-5">
+      <details className="rounded-2xl border border-dashed border-accent bg-accent-soft/50 p-4 sm:p-5">
         <summary className="cursor-pointer text-sm font-bold text-accent">＋ Add new</summary>
         <div className="mt-5">
           <EntityForm fields={cfg.fields} action={saveResource.bind(null, resource, null)} submitLabel="Add" resetOnSuccess />

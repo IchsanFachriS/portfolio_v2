@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { Figtree } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
+
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://ichsanfachri.my.id";
 const TITLE = "Ichsan Fachri Siroj — Solution Architect & WebGIS Developer";
@@ -29,15 +30,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fff8ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0c1f" },
+    { media: "(prefers-color-scheme: light)", color: "#f0fcde" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d1272" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className={figtree.variable}>
+        <div className="liquid-bg" aria-hidden>
+          <i /><i /><i /><i />
+        </div>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

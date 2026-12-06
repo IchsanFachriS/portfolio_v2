@@ -20,6 +20,8 @@ const eslintConfig = [
       "next-env.d.ts",
       "dist-scripts/**",
       "drizzle/**",
+      // Vendored verbatim from github.com/bilalgursen/liquid-glass (MIT).
+      "src/components/liquid-glass/**",
     ],
   },
 ];

@@ -46,7 +46,7 @@ export function UploadField({ name, defaultValue, accept }: { name: string; defa
       {err && <p className="text-xs text-red-500">{err}</p>}
       {value && accept.startsWith("image") && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={value} alt="" className="h-24 rounded-xl border-2 border-border object-cover" />
+        <img src={value} alt="" className="h-24 rounded-xl border border-border object-cover" />
       )}
     </div>
   );

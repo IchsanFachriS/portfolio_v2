@@ -11,7 +11,7 @@ export default function LoginPage() {
       <div className="absolute right-4 top-4"><ThemeToggle /></div>
       <form action={action} className="card w-full max-w-sm space-y-4 p-6 sm:p-8">
         <div>
-          <div className="mb-3 grid h-12 w-12 place-items-center rounded-xl border-2 border-fg bg-pop-yellow text-2xl shadow-[3px_3px_0_0_var(--shadow)] dark:border-border text-[#16122b]"><Lock size={22} aria-hidden /></div>
+          <div className="mb-3 grid h-12 w-12 place-items-center glass rounded-2xl text-2xl text-accent"><Lock size={22} aria-hidden /></div>
           <h1 className="text-2xl font-extrabold">Admin Panel</h1>
           <p className="text-sm text-muted">Sign in to manage your website.</p>
         </div>

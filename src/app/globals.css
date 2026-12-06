@@ -3,35 +3,47 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fff8ec;
+  --bg: #e4fbee;
   --surface: #ffffff;
-  --fg: #16122b;
-  --muted: #4d4869;
-  --border: #16122b;
-  --navy: #16122b;
-  --accent: #6c47ff;
-  --accent-soft: #ece7ff;
-  --pop-yellow: #ffd23f;
-  --pop-pink: #ff7eb6;
-  --pop-mint: #4fe3a8;
-  --pop-sky: #5cc8ff;
-  --shadow: #16122b;
+  --fg: #07204a;
+  --muted: #2f4a6e;
+  --border: rgb(14 60 130 / .16);
+  --navy: #07144b;
+  --accent: #0f4fb8;
+  --accent-soft: rgb(19 124 225 / .13);
+  --pop-yellow: #ffd76a;
+  --pop-pink: #ff9cc7;
+  --pop-mint: #7eeac0;
+  --pop-sky: #8ad6ff;
+  --shadow: rgb(14 60 130 / .14);
+  --glass: rgb(255 255 255 / .55);
+  --glass-strong: rgb(255 255 255 / .72);
+  --glass-rim: rgb(255 255 255 / .75);
+  --blob-1: #a4fbf9;
+  --blob-2: #95edd8;
+  --blob-3: #48eefd;
+  --blob-4: #f0fcde;
+  --depth: linear-gradient(180deg, #f0fcde 0%, #d6fce3 30%, #bdf9f2 65%, #a4e9fb 100%);
   color-scheme: light;
 }
 .dark {
-  --bg: #0f0c1f;
-  --surface: #1a1633;
-  --fg: #f4f1ff;
-  --muted: #a9a3c9;
-  --border: #4a4380;
-  --navy: #2a2257;
-  --accent: #a58bff;
-  --accent-soft: #261f4d;
-  --pop-yellow: #ffd23f;
-  --pop-pink: #ff7eb6;
-  --pop-mint: #4fe3a8;
-  --pop-sky: #5cc8ff;
-  --shadow: #000000;
+  --bg: #0c1450;
+  --surface: #17152b;
+  --fg: #f1f3ff;
+  --muted: #b9c2ea;
+  --border: rgb(255 255 255 / .14);
+  --navy: #172c73;
+  --accent: #b6a1ff;
+  --accent-soft: rgb(182 161 255 / .16);
+  --shadow: rgb(0 0 0 / .45);
+  --glass: rgb(30 32 112 / .45);
+  --glass-strong: rgb(24 28 96 / .72);
+  --glass-rim: rgb(255 255 255 / .16);
+  --blob-1: #34189c;
+  --blob-2: #2a1a86;
+  --blob-3: #1947b1;
+  --blob-4: #102667;
+  --depth: linear-gradient(180deg, #1d1272 0%, #172c73 40%, #102667 70%, #07144b 100%);
   color-scheme: dark;
 }
 
@@ -48,44 +60,71 @@
   --color-pop-pink: var(--pop-pink);
   --color-pop-mint: var(--pop-mint);
   --color-pop-sky: var(--pop-sky);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-figtree);
 }
 
 html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-figtree), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  background-image: radial-gradient(color-mix(in srgb, var(--fg) 12%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
 }
 ::selection { background: var(--pop-yellow); color: #16122b; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+/* Colour behind the glass. Real elements with plain gradients, so the WebGL glass can paint them. */
+.liquid-bg { position: fixed; inset: 0; z-index: -10; overflow: hidden; pointer-events: none; background: var(--depth); }
+.liquid-bg i { position: absolute; display: block; width: 70vmax; height: 70vmax; border-radius: 9999px; opacity: .75; }
+.liquid-bg i:nth-child(1) { top: -28vmax; left: -22vmax; background: radial-gradient(closest-side, var(--blob-1), transparent); }
+.liquid-bg i:nth-child(2) { top: -10vmax; right: -30vmax; background: radial-gradient(closest-side, var(--blob-2), transparent); }
+.liquid-bg i:nth-child(3) { bottom: -30vmax; left: -15vmax; background: radial-gradient(closest-side, var(--blob-3), transparent); }
+.liquid-bg i:nth-child(4) { bottom: -32vmax; right: -18vmax; background: radial-gradient(closest-side, var(--blob-4), transparent); }
+
 /* ---------- Components ----------
-   Dalam @layer components agar utilitas (mis. bg-pop-sky) tetap bisa menimpa. */
+   Inside @layer components so utilities (e.g. bg-pop-sky) can still override.
+   Long text and forms sit on frosted glass; the WebGL glass is used for controls. */
 @layer components {
+  .glass,
+  .card,
+  .btn-ghost {
+    background: var(--glass);
+    border: 1px solid var(--glass-rim);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+    box-shadow: inset 0 1px 0 var(--glass-rim), 0 12px 32px var(--shadow);
+  }
   .input {
-    @apply w-full rounded-xl border-2 border-border bg-surface px-3 py-2 text-sm text-fg outline-none placeholder:text-muted/70 transition focus:border-accent focus:shadow-[3px_3px_0_0_var(--accent)];
+    @apply w-full rounded-xl border border-border px-3 py-2 text-sm text-fg outline-none placeholder:text-muted/70 transition focus:border-accent focus:ring-4 focus:ring-accent-soft;
+    background: var(--glass-strong);
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-fg bg-accent px-4 py-2 text-sm font-semibold text-white shadow-[3px_3px_0_0_var(--shadow)] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_var(--shadow)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50 dark:border-border dark:text-[#0f0c1f];
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-white transition hover:brightness-110 active:scale-95 disabled:opacity-50 dark:text-[#0f0c1f];
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 85%, white), var(--accent));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 8px 20px var(--shadow);
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-fg bg-surface px-3 py-2 text-sm font-semibold shadow-[3px_3px_0_0_var(--shadow)] transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_var(--shadow)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none dark:border-border;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition hover:brightness-105 active:scale-95;
   }
   .card {
-    @apply rounded-2xl border-2 border-fg bg-surface shadow-[5px_5px_0_0_var(--shadow)] transition dark:border-border;
+    @apply rounded-[28px] transition;
   }
   .card-hover {
-    @apply hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[9px_9px_0_0_var(--shadow)];
+    @apply hover:-translate-y-1;
   }
   .chip {
-    @apply inline-block rounded-full border-2 border-fg px-2.5 py-0.5 text-xs font-semibold dark:border-border;
+    @apply inline-block rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold;
   }
+}
+
+/* Without backdrop-filter, or when the visitor asks for less transparency, panels turn solid. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .card, .btn-ghost { background: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .card, .btn-ghost { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 /* ---------- Animations ---------- */
