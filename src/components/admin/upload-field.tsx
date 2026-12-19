@@ -9,8 +9,9 @@ export function UploadField({ name, defaultValue, accept }: { name: string; defa
   const ref = useRef<HTMLInputElement>(null);
 
   async function onFile(f: File) {
-    setBusy(true);
     setErr(null);
+    if (f.size > 4 * 1024 * 1024) return setErr("Maximum size is 4 MB");
+    setBusy(true);
     const fd = new FormData();
     fd.append("file", f);
     const res = await fetch("/api/admin/upload", { method: "POST", body: fd });

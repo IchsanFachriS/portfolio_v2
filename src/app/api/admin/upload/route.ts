@@ -4,7 +4,7 @@ import { getSession } from "@/lib/auth";
 import { uploadObject } from "@/lib/storage";
 import { db, schema } from "@/lib/db";
 
-const MAX = 20 * 1024 * 1024; // 20 MB
+const MAX = 4 * 1024 * 1024; // Vercel menolak body request di atas 4,5 MB
 const ALLOWED = /^(image\/(png|jpe?g|webp|gif|svg\+xml|avif)|application\/pdf)$/;
 
 export async function POST(req: Request) {
@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   const fd = await req.formData();
   const file = fd.get("file");
   if (!(file instanceof File)) return NextResponse.json({ error: "No file provided" }, { status: 400 });
-  if (file.size > MAX) return NextResponse.json({ error: "Maximum size is 20 MB" }, { status: 400 });
+  if (file.size > MAX) return NextResponse.json({ error: "Maximum size is 4 MB" }, { status: 400 });
   if (!ALLOWED.test(file.type)) return NextResponse.json({ error: "Only images or PDFs are allowed" }, { status: 400 });
 
   const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");

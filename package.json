@@ -9,8 +9,7 @@
     "lint": "eslint",
     "db:migrate": "tsx src/db/migrate.ts",
     "db:seed": "tsx src/db/seed.ts",
-    "db:generate": "drizzle-kit generate",
-    "build:scripts": "esbuild src/db/migrate.ts src/db/seed.ts --bundle --platform=node --target=node20 --outdir=dist-scripts --log-level=warning"
+    "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1169.0",
@@ -36,7 +35,6 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "drizzle-kit": "^0.31.11",
-    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
     "tailwindcss": "^4",
