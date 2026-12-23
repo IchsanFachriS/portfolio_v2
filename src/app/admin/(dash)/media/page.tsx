@@ -7,8 +7,8 @@ export default async function MediaPage() {
   const media = await db.select().from(schema.media).orderBy(desc(schema.media.createdAt));
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-extrabold tracking-tight">Media</h1>
-      <div className="rounded-2xl border border-dashed border-accent bg-accent-soft/50 p-5">
+      <h1 className="display text-4xl">Media</h1>
+      <div className="rounded-md border border-dashed border-border-strong bg-surface p-5">
         <p className="mb-3 text-sm text-muted">Upload images or PDFs to object storage, then copy the URL. Refresh the page to see them in the list.</p>
         <UploadField name="_tmp" accept="image/*,application/pdf" />
       </div>
@@ -19,7 +19,7 @@ export default async function MediaPage() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={m.url} alt={m.filename} className="aspect-video w-full border-b border-border object-cover" />
             ) : (
-              <div className="grid aspect-video place-items-center border-b border-border bg-pop-sky font-mono font-bold text-[#16122b]">PDF</div>
+              <div className="grid aspect-video place-items-center border-b border-border grid-lines font-mono text-muted">PDF</div>
             )}
             <div className="space-y-2 p-3">
               <p className="truncate font-medium">{m.filename}</p>

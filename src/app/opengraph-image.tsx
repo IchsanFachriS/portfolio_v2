@@ -10,16 +10,16 @@ export default function OgImage() {
       <div
         style={{
           width: "100%", height: "100%", display: "flex", flexDirection: "column",
-          justifyContent: "center", padding: 80, background: "linear-gradient(180deg, #1d1272, #07144b)", color: "#f1f3ff",
+          justifyContent: "center", padding: 80, background: "#000000", color: "#ededed",
         }}
       >
-        <div style={{ display: "flex", fontSize: 88, fontWeight: 800, lineHeight: 1.05 }}>
+        <div style={{ display: "flex", fontSize: 88, fontWeight: 500, letterSpacing: "-0.05em", lineHeight: 1.05 }}>
           Ichsan Fachri Siroj
         </div>
-        <div style={{ display: "flex", fontSize: 40, marginTop: 24, color: "#b6a1ff", fontWeight: 700 }}>
+        <div style={{ display: "flex", fontSize: 40, marginTop: 24, color: "#52a8ff", fontWeight: 400 }}>
           Solution Architect · Full-Stack · WebGIS Developer
         </div>
-        <div style={{ display: "flex", fontSize: 28, marginTop: 40, color: "#b9c2ea" }}>ichsanfachri.my.id</div>
+        <div style={{ display: "flex", fontSize: 28, marginTop: 40, color: "#a1a1a1" }}>ichsanfachri.my.id</div>
       </div>
     ),
     size,

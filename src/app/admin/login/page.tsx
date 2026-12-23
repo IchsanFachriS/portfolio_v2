@@ -1,7 +1,6 @@
 "use client";
 import { useActionState } from "react";
 import { login } from "../actions";
-import { Lock } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function LoginPage() {
@@ -11,9 +10,8 @@ export default function LoginPage() {
       <div className="absolute right-4 top-4"><ThemeToggle /></div>
       <form action={action} className="card w-full max-w-sm space-y-4 p-6 sm:p-8">
         <div>
-          <div className="mb-3 grid h-12 w-12 place-items-center glass rounded-2xl text-2xl text-accent"><Lock size={22} aria-hidden /></div>
-          <h1 className="text-2xl font-extrabold">Admin Panel</h1>
-          <p className="text-sm text-muted">Sign in to manage your website.</p>
+          <h1 className="display text-3xl">Admin Panel</h1>
+          <p className="mt-2 text-sm text-muted">Sign in to manage your website.</p>
         </div>
         <input name="email" type="email" placeholder="Email" required autoComplete="email" className="input" />
         <input name="password" type="password" placeholder="Password" required autoComplete="current-password" className="input" />

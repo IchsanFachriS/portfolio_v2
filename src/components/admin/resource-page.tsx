@@ -13,10 +13,10 @@ export async function ResourcePage({ resource }: { resource: ResourceKey }) {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-extrabold tracking-tight">{cfg.title}</h1>
+      <h1 className="display text-4xl">{cfg.title}</h1>
 
-      <details className="rounded-2xl border border-dashed border-accent bg-accent-soft/50 p-4 sm:p-5">
-        <summary className="cursor-pointer text-sm font-bold text-accent">＋ Add new</summary>
+      <details className="rounded-md border border-dashed border-border-strong bg-surface p-4 sm:p-5">
+        <summary className="cursor-pointer text-sm font-medium">＋ Add new</summary>
         <div className="mt-5">
           <EntityForm fields={cfg.fields} action={saveResource.bind(null, resource, null)} submitLabel="Add" resetOnSuccess />
         </div>
@@ -26,7 +26,7 @@ export async function ResourcePage({ resource }: { resource: ResourceKey }) {
         {items.map((item) => (
           <details key={item.id} className="card p-4 sm:p-5">
             <summary className="flex cursor-pointer items-center justify-between gap-3 text-sm">
-              <span className="font-bold">{item[cfg.titleField]}</span>
+              <span className="font-medium">{item[cfg.titleField]}</span>
               <span className="font-mono text-xs text-muted">
                 #{item.order}{item.published === false ? " · hidden" : ""}
               </span>

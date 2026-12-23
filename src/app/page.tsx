@@ -2,12 +2,9 @@ import { asc, eq } from "drizzle-orm";
 import { db, schema as t } from "@/lib/db";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Reveal } from "@/components/reveal";
-import { GlassButton } from "@/components/liquid-glass/glass-button";
-import { GlassCard } from "@/components/liquid-glass/glass-card";
-import {
-  ArrowUpRight, Download, Hand, Handshake,
-  Mail, MapPin, Sparkles, Wrench,
-} from "lucide-react";
+import { Contours } from "@/components/contours";
+import { CopyEmail } from "@/components/copy-email";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -38,13 +35,11 @@ function LinkedinIcon() {
   );
 }
 
-const tints = ["bg-pop-yellow", "bg-pop-pink", "bg-pop-mint", "bg-pop-sky"];
-
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-24 py-12 md:py-16">
+    <section id={id} className="scroll-mt-16 py-16 md:py-24">
       <Reveal>
-        <h2 className="mb-8 text-3xl font-extrabold tracking-tight md:text-4xl">{title}</h2>
+        <h2 className="display mb-10 text-4xl sm:text-5xl md:mb-14 md:text-[56px]">{title}</h2>
       </Reveal>
       {children}
     </section>
@@ -68,7 +63,6 @@ export default async function Home() {
     );
   }
 
-  const initials = profile.name.split(" ").slice(0, 2).map((w) => w[0]).join("");
   const allSkills = skills.flatMap((s) => split(s.items, ","));
 
   const site = process.env.NEXT_PUBLIC_SITE_URL || "https://ichsanfachri.my.id";
@@ -92,219 +86,188 @@ export default async function Home() {
         // Escape "<" so profile text can never close the script tag.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
-        <div className="glass-blur mx-auto max-w-5xl rounded-[28px]">
-          <div className="flex h-14 items-center gap-2 px-3 sm:px-4">
-            <nav className="no-scrollbar flex min-w-0 flex-1 gap-1 overflow-x-auto text-sm font-semibold md:justify-center md:pl-10">
-              {nav.map(([href, label]) => (
-                <a key={href} href={href} className="shrink-0 rounded-full px-3 py-1.5 transition hover:bg-accent-soft hover:text-accent">{label}</a>
-              ))}
-            </nav>
-            <ThemeToggle />
-          </div>
+      <header className="sticky top-0 z-40 border-b border-border bg-bg">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6">
+          <nav aria-label="Sections" className="no-scrollbar -ml-3 flex min-w-0 flex-1 overflow-x-auto text-sm text-muted">
+            {nav.map(([href, label]) => (
+              <a key={href} href={href} className="shrink-0 px-3 py-2.5 transition-colors hover:text-fg">{label}</a>
+            ))}
+          </nav>
+          {profile.github && (
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="hidden h-10 w-10 place-items-center transition-opacity hover:opacity-70 sm:grid"><GithubIcon /></a>
+          )}
+          {profile.linkedin && (
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hidden h-10 w-10 place-items-center transition-opacity hover:opacity-70 sm:grid"><LinkedinIcon /></a>
+          )}
+          <ThemeToggle />
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 sm:px-6">
-        {/* Hero */}
-        <section className="relative flex flex-col-reverse items-start gap-10 py-14 md:flex-row md:items-center md:justify-between md:py-24">
-          <div className="hero-in max-w-2xl">
-            {profile.location && (
-              <p className="chip mb-5 inline-flex items-center gap-1.5 bg-pop-mint text-[#16122b]">
-                <MapPin size={13} aria-hidden /> {profile.location}
-              </p>
-            )}
-            <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-              Hi, I&apos;m <Hand aria-hidden className="wiggle ml-1 inline-block align-[-0.1em] text-pop-pink" size={40} strokeWidth={2.5} />
-              <br />
-              <span className="relative inline-block text-accent">
-                {profile.name}
-                <span aria-hidden className="absolute -bottom-1 left-0 -z-10 h-3 w-full rounded-full bg-accent-soft" />
-              </span>
-            </h1>
-            <p className="mt-5 text-lg font-semibold sm:text-xl">{profile.headline}</p>
-            <p className="mt-4 leading-relaxed text-muted">{profile.summary.split(/(?<=\.)\s/)[0]}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <GlassButton asChild material="tinted" size="lg" className="bg-[#1947b1] text-white">
-                <a href={`mailto:${profile.email}`}><Mail size={16} /> Get in touch</a>
-              </GlassButton>
+      <main className="mx-auto max-w-6xl px-4 sm:px-6">
+        <section className="flex flex-col items-center py-16 text-center md:py-24">
+          <svg viewBox="0 0 800 190" className="outline-word w-full max-w-4xl" aria-hidden>
+            <defs>
+              <linearGradient id="outline-fade" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="180">
+                <stop offset="0" stopColor="var(--accent)" />
+                <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path pathLength={1} d="M10 10H44V78H116V10H150V180H116V110H44V180H10Z" />
+            <path pathLength={1} d="M190 10H310V42H224V79H302V111H224V148H310V180H190Z" />
+            <path pathLength={1} d="M345 10H379V148H455V180H345Z" />
+            <path pathLength={1} d="M485 10H519V148H595V180H485Z" />
+            <ellipse pathLength={1} cx="700" cy="95" rx="90" ry="87" />
+            <ellipse pathLength={1} cx="700" cy="95" rx="55" ry="54" />
+          </svg>
+          <div className="hero-in -mt-2 flex max-w-full flex-col items-center md:-mt-6">
+            <h1 className="display text-[44px] sm:text-6xl md:text-7xl">I&apos;m {profile.name}</h1>
+            <p className="mt-6 max-w-2xl text-balance text-lg leading-relaxed text-muted md:text-xl">
+              {split(profile.headline, "|").join(", ")}
+            </p>
+            <div className="mt-10 flex max-w-full flex-wrap justify-center gap-3">
+              <a href={`mailto:${profile.email}`} className="btn h-12 px-6">Get in touch</a>
               {profile.cvUrl && (
-                <GlassButton asChild size="lg">
-                  <a href={profile.cvUrl} target="_blank"><Download size={16} /> Download CV</a>
-                </GlassButton>
-              )}
-              {profile.github && (
-                <GlassButton asChild size="lg" className="w-12 !px-0">
-                  <a href={profile.github} target="_blank" aria-label="GitHub"><GithubIcon /></a>
-                </GlassButton>
-              )}
-              {profile.linkedin && (
-                <GlassButton asChild size="lg" className="w-12 !px-0">
-                  <a href={profile.linkedin} target="_blank" aria-label="LinkedIn"><LinkedinIcon /></a>
-                </GlassButton>
+                <a href={profile.cvUrl} target="_blank" rel="noreferrer" className="btn-ghost h-12 px-6"><Download size={16} aria-hidden /> Download CV</a>
               )}
             </div>
-          </div>
-          <div className="relative mx-auto shrink-0 md:mx-0">
-            <div className="float absolute -left-8 -top-8 h-24 w-24 rounded-full bg-[radial-gradient(circle_at_30%_30%,#ffd1e6,#ff6fae)]" />
-            <div className="float absolute -bottom-7 -right-7 h-20 w-20 rounded-full bg-[radial-gradient(circle_at_30%_30%,#d4f1ff,#3db8f5)]" style={{ animationDelay: "1s" }} />
-            <GlassCard className="!rounded-[40px] p-3">
-              {profile.avatarUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={profile.avatarUrl} alt={profile.name} className="relative h-44 w-44 rounded-[30px] object-cover md:h-56 md:w-56" />
-              ) : (
-                <div className="relative grid h-44 w-44 place-items-center rounded-[30px] bg-[linear-gradient(135deg,#137ce1,#1947b1)] text-6xl font-extrabold text-white md:h-56 md:w-56">
-                  {initials}
-                </div>
-              )}
-            </GlassCard>
+            <div className="mt-6 max-w-full"><CopyEmail email={profile.email} /></div>
           </div>
         </section>
 
-        {allSkills.length > 0 && (
-          <div className="marquee glass my-4 overflow-hidden rounded-full py-3 text-fg">
-            <div className="marquee-track gap-8 font-mono text-sm font-bold uppercase tracking-wider">
-              {[...allSkills, ...allSkills].map((s, i) => (
-                <span key={i} className="flex items-center gap-8 whitespace-nowrap">{s} <Sparkles size={16} aria-hidden /></span>
-              ))}
-            </div>
-          </div>
-        )}
-
         <Section id="about" title="About">
           <Reveal>
-            <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
-              <p className="card p-6 leading-relaxed text-muted">{profile.summary}</p>
-              {profile.education && (
-                <div className="card p-6">
-                  <p className="mb-2 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider">Education</p>
-                  {split(profile.education, "\n").map((l, i) => (
-                    <p key={i} className={i === 0 ? "text-lg font-extrabold" : "text-sm opacity-80"}>{l}</p>
-                  ))}
+            <div className={`grid gap-10 md:gap-14 ${profile.avatarUrl ? "md:grid-cols-[320px_1fr]" : ""}`}>
+              {profile.avatarUrl && (
+                <div className="grid-lines grid place-items-center self-start rounded-md border border-border p-10">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={profile.avatarUrl} alt={profile.name} className="aspect-square w-full max-w-60 rounded-md border border-border object-cover" />
                 </div>
               )}
+              <div>
+                <p className="max-w-3xl text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">{profile.summary}</p>
+                <dl className="mt-10 grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
+                  {profile.education && (
+                    <div>
+                      <dt className="text-sm text-muted">Education</dt>
+                      {split(profile.education, "\n").map((l, i) => (
+                        <dd key={i} className={i === 0 ? "mt-2 font-medium" : "mt-1 text-sm text-muted"}>{l}</dd>
+                      ))}
+                    </div>
+                  )}
+                  {profile.location && (
+                    <div>
+                      <dt className="text-sm text-muted">Location</dt>
+                      <dd className="mt-2 font-medium">{profile.location}</dd>
+                    </div>
+                  )}
+                </dl>
+              </div>
             </div>
           </Reveal>
         </Section>
 
         <Section id="experience" title="Experience">
-          <ol className="relative space-y-6 border-l-2 border-accent/30 pl-6 md:pl-8">
-            {experiences.map((e, i) => (
-              <Reveal key={e.id} delay={i * 60}>
-                <li className="relative">
-                  <span className={`absolute -left-[34px] top-6 h-4 w-4 rounded-full border-2 border-white/80 shadow-md md:-left-[42px] ${tints[i % tints.length]}`} />
-                  <div className="card card-hover p-5 md:p-6">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <h3 className="text-lg font-extrabold">{e.role}</h3>
-                        <p className="text-sm font-semibold text-accent">{e.company}{e.location ? ` · ${e.location}` : ""}</p>
-                      </div>
-                      <span className={`chip ${tints[i % tints.length]} text-[#16122b]`}>{e.period}</span>
-                    </div>
-                    <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
-                      {split(e.bullets, "\n").map((b, j) => <li key={j}>{b}</li>)}
-                    </ul>
+          <ol className="border-b border-border">
+            {experiences.map((e) => (
+              <li key={e.id} className="border-t border-border py-8 md:py-10">
+                <Reveal className="grid gap-4 md:grid-cols-[1fr_2fr] md:gap-14">
+                  <div>
+                    <h3 className="text-lg font-medium">{e.role}</h3>
+                    <p className="mt-1 text-muted">{e.company}{e.location ? `, ${e.location}` : ""}</p>
+                    <p className="mt-3 font-mono text-xs text-accent">{e.period}</p>
                   </div>
-                </li>
-              </Reveal>
+                  <ul className="list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-border-strong">
+                    {split(e.bullets, "\n").map((b, j) => <li key={j}>{b}</li>)}
+                  </ul>
+                </Reveal>
+              </li>
             ))}
           </ol>
         </Section>
 
         <Section id="projects" title="Projects">
-          <div className="grid gap-6 sm:grid-cols-2">
-            {projects.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 2) * 80} className="h-full">
-                <article className="card card-hover group flex h-full flex-col overflow-hidden">
-                  {p.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.imageUrl} alt={p.title} className="aspect-video w-full border-b border-border object-cover" />
-                  ) : (
-                    <div className={`grid aspect-video place-items-center text-[#16122b] ${tints[i % tints.length]}`}><Wrench size={44} aria-hidden /></div>
-                  )}
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-lg font-extrabold">{p.title}</h3>
-                      {(p.link || p.repo) && (
-                        <a href={p.link || p.repo!} target="_blank" aria-label="Open project" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent-soft text-accent transition group-hover:rotate-45">
-                          <ArrowUpRight size={16} />
-                        </a>
+          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((p, i) => {
+              const href = p.link || p.repo;
+              return (
+                <Reveal key={p.id} delay={(i % 3) * 60}>
+                  <article className="group relative">
+                    <div className="aspect-video overflow-hidden rounded-md border border-border transition-colors group-hover:border-border-strong">
+                      {p.imageUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={p.imageUrl} alt="" loading="lazy" className="h-full w-full object-cover" />
+                      ) : (
+                        <div className="grid-lines h-full"><Contours seed={i + 1} /></div>
                       )}
                     </div>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {split(p.techStack, ",").map((s) => (
-                        <span key={s} className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-accent">{s}</span>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                    <h3 className="mt-6 font-medium">
+                      {href ? (
+                        <a href={href} target="_blank" rel="noreferrer" className="after:absolute after:inset-0">
+                          {p.title} <ArrowRight size={16} aria-hidden className="ml-1 inline transition-transform group-hover:translate-x-1" />
+                        </a>
+                      ) : p.title}
+                    </h3>
+                    <p className="mt-3 leading-relaxed text-muted">{p.description}</p>
+                    <p className="mt-4 font-mono text-xs leading-relaxed text-muted">{split(p.techStack, ",").join(", ")}</p>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </Section>
 
         <Section id="skills" title="Skills">
-          <div className="grid gap-6 md:grid-cols-2">
-            {skills.map((s, i) => (
-              <Reveal key={s.id} delay={(i % 2) * 80}>
-                <div className="card h-full p-5">
-                  <h3 className={`chip mb-3 text-[#16122b] ${tints[i % tints.length]}`}>{s.name}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {split(s.items, ",").map((x) => (
-                      <span key={x} className="rounded-full border border-border bg-surface/50 px-2.5 py-1 text-xs font-medium transition hover:-translate-y-0.5 hover:border-accent hover:text-accent">{x}</span>
-                    ))}
-                  </div>
+          <Reveal>
+            <dl className="grid gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-2">
+              {skills.map((s, i) => (
+                <div key={s.id} className={`bg-bg p-6 md:p-8 ${skills.length % 2 && i === skills.length - 1 ? "md:col-span-2" : ""}`}>
+                  <dt className="font-medium">{s.name}</dt>
+                  <dd className="mt-3 leading-relaxed text-muted">{split(s.items, ",").join(", ")}</dd>
                 </div>
-              </Reveal>
-            ))}
-          </div>
+              ))}
+            </dl>
+          </Reveal>
         </Section>
 
         <Section id="awards" title="Awards & Publications">
-          <div className="grid gap-4">
-            {awards.map((a, i) => (
-              <Reveal key={a.id} delay={i * 50}>
-                <div className="card card-hover flex flex-col gap-2 p-5 md:flex-row md:items-center md:justify-between">
-                  <div className="flex items-start gap-4">
-                    <div>
-                      <p className="font-extrabold">{a.title}</p>
-                      <p className="text-sm text-muted">{a.issuer}{a.note ? ` — ${a.note}` : ""}</p>
-                    </div>
+          <ul className="border-b border-border">
+            {awards.map((a) => (
+              <li key={a.id} className="border-t border-border py-6">
+                <Reveal className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-10">
+                  <div>
+                    <h3 className="font-medium">{a.title}</h3>
+                    <p className="mt-1 text-muted">{a.issuer}{a.note ? `. ${a.note}` : ""}</p>
                   </div>
-                  <p className="chip shrink-0 self-start font-mono md:self-center">{a.date}</p>
-                </div>
-              </Reveal>
+                  <p className="shrink-0 font-mono text-xs text-accent">{a.date}</p>
+                </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </Section>
 
-        <Section id="contact" title="Contact">
+        <section id="contact" className="scroll-mt-16 py-16 md:py-24">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[36px] bg-[linear-gradient(160deg,#1947b1,#0e2484)] p-8 text-white shadow-[0_24px_60px_var(--shadow)] md:p-12">
-              <div className="float absolute -right-6 -top-6 h-28 w-28 rounded-full bg-pop-yellow/90" />
-              <div className="float absolute -bottom-8 right-24 h-20 w-20 rotate-12 rounded-2xl bg-pop-pink/90" style={{ animationDelay: "1.5s" }} />
-              <h3 className="relative flex items-center gap-3 text-3xl font-extrabold md:text-4xl">Let&apos;s work together <Handshake aria-hidden size={34} className="shrink-0" /></h3>
-              <p className="relative mt-3 max-w-xl opacity-90">
+            <div className="rounded-md bg-blue p-8 text-white md:p-14">
+              <h2 className="display text-4xl sm:text-5xl md:text-[64px]">Let&apos;s work together</h2>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed">
                 Open to GIS / WebGIS Developer, Full-Stack, and Solution Architecture opportunities.
               </p>
-              <div className="relative mt-6 flex flex-wrap gap-3">
-                <GlassButton asChild material="tinted" className="max-w-full bg-white text-[#16122b]">
-                  <a href={`mailto:${profile.email}`}><Mail size={16} /> {profile.email}</a>
-                </GlassButton>
+              <div className="mt-16 flex flex-wrap gap-x-8 gap-y-2 md:mt-28">
+                <a href={`mailto:${profile.email}`} className="inline-flex min-h-11 min-w-0 items-center gap-1.5 break-all font-medium underline-offset-4 outline-white hover:underline">{profile.email}</a>
                 {profile.linkedin && (
-                  <GlassButton asChild material="tinted" className="bg-pop-yellow text-[#16122b]">
-                    <a href={profile.linkedin} target="_blank"><LinkedinIcon /> LinkedIn</a>
-                  </GlassButton>
+                  <a href={profile.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-medium underline-offset-4 outline-white hover:underline">LinkedIn <ArrowUpRight size={16} aria-hidden /></a>
+                )}
+                {profile.github && (
+                  <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-medium underline-offset-4 outline-white hover:underline">GitHub <ArrowUpRight size={16} aria-hidden /></a>
                 )}
               </div>
             </div>
           </Reveal>
-        </Section>
+        </section>
       </main>
 
-      <footer className="mt-8 border-t border-border py-8 text-center text-sm font-medium text-muted">
-        © {new Date().getFullYear()} {profile.name}
+      <footer className="border-t border-border">
+        <p className="mx-auto max-w-6xl px-4 py-10 text-sm text-muted sm:px-6">© {new Date().getFullYear()} {profile.name}</p>
       </footer>
     </>
   );

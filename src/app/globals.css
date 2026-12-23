@@ -3,47 +3,28 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #e4fbee;
-  --surface: #ffffff;
-  --fg: #07204a;
-  --muted: #2f4a6e;
-  --border: rgb(14 60 130 / .16);
-  --navy: #07144b;
-  --accent: #0f4fb8;
-  --accent-soft: rgb(19 124 225 / .13);
-  --pop-yellow: #ffd76a;
-  --pop-pink: #ff9cc7;
-  --pop-mint: #7eeac0;
-  --pop-sky: #8ad6ff;
-  --shadow: rgb(14 60 130 / .14);
-  --glass: rgb(255 255 255 / .55);
-  --glass-strong: rgb(255 255 255 / .72);
-  --glass-rim: rgb(255 255 255 / .75);
-  --blob-1: #a4fbf9;
-  --blob-2: #95edd8;
-  --blob-3: #48eefd;
-  --blob-4: #f0fcde;
-  --depth: linear-gradient(180deg, #f0fcde 0%, #d6fce3 30%, #bdf9f2 65%, #a4e9fb 100%);
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --fg: #171717;
+  --muted: #5c5c5c;
+  --border: #e5e5e5;
+  --border-strong: #c4c4c4;
+  --accent: #0038ff;
+  --accent-soft: #f2f2f2;
+  --blue: #0038ff;
+  --line: #d6d6d6;
   color-scheme: light;
 }
 .dark {
-  --bg: #0c1450;
-  --surface: #17152b;
-  --fg: #f1f3ff;
-  --muted: #b9c2ea;
-  --border: rgb(255 255 255 / .14);
-  --navy: #172c73;
-  --accent: #b6a1ff;
-  --accent-soft: rgb(182 161 255 / .16);
-  --shadow: rgb(0 0 0 / .45);
-  --glass: rgb(30 32 112 / .45);
-  --glass-strong: rgb(24 28 96 / .72);
-  --glass-rim: rgb(255 255 255 / .16);
-  --blob-1: #34189c;
-  --blob-2: #2a1a86;
-  --blob-3: #1947b1;
-  --blob-4: #102667;
-  --depth: linear-gradient(180deg, #1d1272 0%, #172c73 40%, #102667 70%, #07144b 100%);
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --fg: #ededed;
+  --muted: #a1a1a1;
+  --border: #1f1f1f;
+  --border-strong: #454545;
+  --accent: #52a8ff;
+  --accent-soft: #1a1a1a;
+  --line: #333333;
   color-scheme: dark;
 }
 
@@ -53,108 +34,69 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --color-navy: var(--navy);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --color-pop-yellow: var(--pop-yellow);
-  --color-pop-pink: var(--pop-pink);
-  --color-pop-mint: var(--pop-mint);
-  --color-pop-sky: var(--pop-sky);
-  --font-sans: var(--font-figtree);
-  --font-mono: var(--font-figtree);
+  --color-blue: var(--blue);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-figtree), system-ui, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
-::selection { background: var(--pop-yellow); color: #16122b; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--blue); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Colour behind the glass. Real elements with plain gradients, so the WebGL glass can paint them. */
-.liquid-bg { position: fixed; inset: 0; z-index: -10; overflow: hidden; pointer-events: none; background: var(--depth); }
-.liquid-bg i { position: absolute; display: block; width: 70vmax; height: 70vmax; border-radius: 9999px; opacity: .75; }
-.liquid-bg i:nth-child(1) { top: -28vmax; left: -22vmax; background: radial-gradient(closest-side, var(--blob-1), transparent); }
-.liquid-bg i:nth-child(2) { top: -10vmax; right: -30vmax; background: radial-gradient(closest-side, var(--blob-2), transparent); }
-.liquid-bg i:nth-child(3) { bottom: -30vmax; left: -15vmax; background: radial-gradient(closest-side, var(--blob-3), transparent); }
-.liquid-bg i:nth-child(4) { bottom: -32vmax; right: -18vmax; background: radial-gradient(closest-side, var(--blob-4), transparent); }
-
-/* ---------- Components ----------
-   Inside @layer components so utilities (e.g. bg-pop-sky) can still override.
-   Long text and forms sit on frosted glass; the WebGL glass is used for controls. */
+/* Inside @layer components so utilities can still override. */
 @layer components {
-  /* Translucent panels without backdrop-filter: over a smooth gradient the blur is
-     barely visible, but dozens of blurred panels make scrolling stutter. */
-  .glass,
-  .card,
-  .btn-ghost,
-  .glass-blur {
-    background: var(--glass);
-    border: 1px solid var(--glass-rim);
-    box-shadow: inset 0 1px 0 var(--glass-rim), 0 8px 20px var(--shadow);
-  }
-  /* The one surface content really slides under: the sticky header. */
-  .glass-blur {
-    background: var(--glass-strong);
-    -webkit-backdrop-filter: blur(12px) saturate(150%);
-    backdrop-filter: blur(12px) saturate(150%);
-  }
-  .input {
-    @apply w-full rounded-xl border border-border px-3 py-2 text-sm text-fg outline-none placeholder:text-muted/70 transition focus:border-accent focus:ring-4 focus:ring-accent-soft;
-    background: var(--glass-strong);
-  }
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-white transition hover:brightness-110 active:scale-95 disabled:opacity-50 dark:text-[#0f0c1f];
-    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 85%, white), var(--accent));
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 8px 20px var(--shadow);
-  }
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition hover:brightness-105 active:scale-95;
+  /* Large headings: medium weight with tight tracking. */
+  .display {
+    @apply font-medium;
+    letter-spacing: -0.055em;
+    line-height: 1.02;
+    text-wrap: balance;
   }
   .card {
-    @apply rounded-[28px] transition;
+    @apply rounded-md border border-border bg-bg;
   }
-  .card-hover {
-    @apply hover:-translate-y-1;
+  .input {
+    @apply w-full rounded-md border border-border bg-bg px-3 py-2 text-sm text-fg outline-none transition-colors placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent;
   }
-  .chip {
-    @apply inline-block rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold;
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-md bg-fg px-4 text-sm font-medium text-bg transition-opacity hover:opacity-85 disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex h-10 items-center justify-center gap-2 rounded-md border border-border bg-bg px-4 text-sm font-medium transition-colors hover:border-border-strong hover:bg-accent-soft;
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: center;
   }
 }
 
-/* Without backdrop-filter, or when the visitor asks for less transparency, panels turn solid. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass, .glass-blur, .card, .btn-ghost { background: var(--surface); }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .glass, .glass-blur, .card, .btn-ghost { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
-}
+/* ---------- Hero wordmark ---------- */
+.outline-word :is(path, ellipse) { fill: none; stroke: url(#outline-fade); stroke-width: 1.5; stroke-dasharray: 1; animation: draw 1.8s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-/* ---------- Animations ---------- */
-@keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-12px) rotate(var(--r, 0deg)); } }
-@keyframes wiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(14deg); } }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes pop-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
-
-.float { animation: float 6s ease-in-out infinite; }
-.wiggle { display: inline-block; animation: wiggle 2.2s ease-in-out infinite; transform-origin: 70% 70%; }
-.marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
-.reveal.in { opacity: 1; transform: none; }
-.hero-in > * { animation: pop-in .7s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero-in > * { animation: rise .6s ease both; }
 .hero-in > *:nth-child(2) { animation-delay: .08s; }
 .hero-in > *:nth-child(3) { animation-delay: .16s; }
 .hero-in > *:nth-child(4) { animation-delay: .24s; }
-.hero-in > *:nth-child(5) { animation-delay: .32s; }
+
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .float, .wiggle, .marquee-track, .hero-in > * { animation: none !important; }
+  .hero-in > *, .outline-word :is(path, ellipse) { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
