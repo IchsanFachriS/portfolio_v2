@@ -1,8 +1,11 @@
+import { Suspense } from "react";
 import { asc, eq } from "drizzle-orm";
 import { db, schema as t } from "@/lib/db";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Reveal } from "@/components/reveal";
 import { Contours } from "@/components/contours";
+import { GithubActivity } from "@/components/github-activity";
+import { githubUsername } from "@/lib/github";
 import { CopyEmail } from "@/components/copy-email";
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 
@@ -64,6 +67,8 @@ export default async function Home() {
   }
 
   const allSkills = skills.flatMap((s) => split(s.items, ","));
+
+  const github = githubUsername(profile.github);
 
   const site = process.env.NEXT_PUBLIC_SITE_URL || "https://ichsanfachri.my.id";
   const jsonLd = {
@@ -215,6 +220,12 @@ export default async function Home() {
             })}
           </div>
         </Section>
+
+        {github && (
+          <Suspense fallback={null}>
+            <GithubActivity username={github} />
+          </Suspense>
+        )}
 
         <Section id="skills" title="Skills">
           <Reveal>
