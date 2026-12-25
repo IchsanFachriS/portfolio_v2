@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { asc, eq } from "drizzle-orm";
 import { db, schema as t } from "@/lib/db";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -280,6 +281,9 @@ export default async function Home() {
       <footer className="border-t border-border">
         <p className="mx-auto max-w-6xl px-4 py-10 text-sm text-muted sm:px-6">© {new Date().getFullYear()} {profile.name}</p>
       </footer>
+
+      {/* Public page only, so admin visits are not counted. */}
+      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </>
   );
 }

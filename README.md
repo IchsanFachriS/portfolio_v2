@@ -38,7 +38,7 @@ npm run dev
 Proyek Vercel terhubung ke repo GitHub ini; setiap push ke `main` otomatis di-deploy.
 
 1. **Environment Variables** (Settings → Environment Variables): `DATABASE_URL`, `AUTH_SECRET`,
-   `NEXT_PUBLIC_SITE_URL`, dan semua `S3_*`. Lihat `.env.example`. Perubahan baru berlaku setelah redeploy.
+   `NEXT_PUBLIC_SITE_URL`, semua `S3_*`, dan `NEXT_PUBLIC_GA_ID` (opsional, GA4). Lihat `.env.example`. Perubahan baru berlaku setelah redeploy.
 2. **Domains:** tambahkan `ichsanfachri.my.id`, `www`, dan `admin`. Di DNS, ikuti record yang
    ditampilkan Vercel (apex memakai A record; `www` dan `admin` memakai CNAME).
 3. **Database:** PostgreSQL transaction pooler. Migrasi dijalankan manual: `npm run db:migrate`.
