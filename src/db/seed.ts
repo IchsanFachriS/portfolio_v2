@@ -72,7 +72,7 @@ async function main() {
     ["Trans Marga Jateng — Highway Asset WebGIS", "Frontend for road-ledger documentation and interactive spatial asset management.", "React, MapLibre, GeoServer"],
   ];
   await db.insert(s.project).values(
-    projects.map(([title, description, techStack], i) => ({ title, description, techStack, order: i })),
+    projects.map(([title, description, techStack], i) => ({ title, description, techStack, featured: true, order: i })),
   );
 
   const awards = [

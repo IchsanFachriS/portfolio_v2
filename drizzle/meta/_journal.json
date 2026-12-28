@@ -15,6 +15,13 @@
       "when": 1795850247596,
       "tag": "0001_flimsy_franklin_richards",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798468746202,
+      "tag": "0002_project_year_featured",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { asc, eq } from "drizzle-orm";
 import { db, schema as t } from "@/lib/db";
@@ -23,6 +24,10 @@ const nav = [
 
 const split = (s: string, sep: string | RegExp) =>
   s.split(sep).map((x) => x.trim()).filter(Boolean);
+
+// Links typed in the admin without a scheme would otherwise resolve as relative paths.
+const absoluteUrl = (url: string | null) =>
+  !url || /^https?:\/\//i.test(url) ? url : `https://${url}`;
 
 function GithubIcon() {
   return (
@@ -66,6 +71,15 @@ export default async function Home() {
       </main>
     );
   }
+
+  const featured = projects.filter((p) => p.featured);
+  // Newest year first, projects without a year last.
+  const byYear = new Map<string, typeof projects>();
+  for (const p of projects.filter((p) => !p.featured)) {
+    const year = p.year || "Other";
+    byYear.set(year, [...(byYear.get(year) ?? []), p]);
+  }
+  const moreProjects = [...byYear].sort(([a], [b]) => (a === "Other" ? 1 : b === "Other" ? -1 : b.localeCompare(a)));
 
   const allSkills = skills.flatMap((s) => split(s.items, ","));
 
@@ -132,6 +146,7 @@ export default async function Home() {
             </p>
             <div className="mt-10 flex max-w-full flex-wrap justify-center gap-3">
               <a href={`mailto:${profile.email}`} className="btn h-12 px-6">Get in touch</a>
+              <Link href="/portfolio" className="btn-ghost h-12 px-6">View portfolio</Link>
               {profile.cvUrl && (
                 <a href={profile.cvUrl} target="_blank" rel="noreferrer" className="btn-ghost h-12 px-6"><Download size={16} aria-hidden /> Download CV</a>
               )}
@@ -193,8 +208,8 @@ export default async function Home() {
 
         <Section id="projects" title="Projects">
           <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p, i) => {
-              const href = p.link || p.repo;
+            {featured.map((p, i) => {
+              const href = absoluteUrl(p.link || p.repo);
               return (
                 <Reveal key={p.id} delay={(i % 3) * 60}>
                   <article className="group relative">
@@ -220,6 +235,43 @@ export default async function Home() {
               );
             })}
           </div>
+
+          {moreProjects.length > 0 && (
+            <div className="mt-20 md:mt-28">
+              <Reveal>
+                <h3 className="text-2xl font-medium tracking-tight">More projects</h3>
+              </Reveal>
+              {moreProjects.map(([year, items]) => (
+                <div key={year} className="mt-8 grid gap-6 border-t border-border pt-6 lg:grid-cols-[8rem_1fr]">
+                  <h4 className="text-lg font-medium text-muted">{year}</h4>
+                  <ul className="grid gap-x-8 gap-y-8 md:grid-cols-2">
+                    {items.map((p) => {
+                      const href = absoluteUrl(p.link || p.repo);
+                      return (
+                        <li key={p.id} className="group relative flex items-start gap-4">
+                          {p.imageUrl && (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={p.imageUrl} alt="" loading="lazy" width={112} height={84} className="h-[66px] w-22 shrink-0 rounded border border-border object-cover sm:h-21 sm:w-28" />
+                          )}
+                          <div className="min-w-0">
+                            <h5 className="font-medium leading-snug">
+                              {href ? (
+                                <a href={href} target="_blank" rel="noreferrer" className="after:absolute after:inset-0">
+                                  {p.title} <ArrowRight size={14} aria-hidden className="ml-0.5 inline transition-transform group-hover:translate-x-1" />
+                                </a>
+                              ) : p.title}
+                            </h5>
+                            <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.description}</p>
+                            <p className="mt-2 font-mono text-xs leading-relaxed text-muted">{split(p.techStack, ",").join(", ")}</p>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
         </Section>
 
         {github && (

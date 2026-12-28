@@ -28,6 +28,8 @@ export const resources: Record<ResourceKey, { title: string; path: string; title
       { name: "imageUrl", label: "Image", type: "image" },
       { name: "link", label: "Demo link", type: "text" },
       { name: "repo", label: "Repository link", type: "text" },
+      { name: "year", label: "Year", type: "text", hint: "Groups the project in the More projects list. Leave empty if unknown" },
+      { name: "featured", label: "Featured (large card)", type: "checkbox" },
       { name: "order", label: "Order", type: "number" },
       { name: "published", label: "Visible", type: "checkbox" },
     ],

@@ -51,6 +51,9 @@ export const project = pgTable("project", {
   imageUrl: text("image_url"),
   link: text("link"),
   repo: text("repo"),
+  year: text("year"),
+  // Featured projects get a large card, the rest go in the compact list by year
+  featured: boolean("featured").default(false).notNull(),
   order: integer("order").default(0).notNull(),
   published: boolean("published").default(true).notNull(),
 });
